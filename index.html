@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f4ed">
+    <meta name="description" content="Zaplanij wyjazd w góry w oparciu o prognozę pogody, zachmurzenie i wiatr.">
+    <title>Okno Pogodowe — znajdź swój dzień w górach</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Okno Pogodowe — strona główna">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M7 22.5 16 6l9 16.5H7Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m11 22.5 5-9 5 9M16 13.5v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>okno<span class="brand-light">pogodowe</span></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-status"><span class="status-dot"></span> prognoza górska</span>
+        <a class="about-link" href="#jak-czytac">Jak to działa <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> WIĘCEJ GÓR, MNIEJ ZGADYWANIA</div>
+        <h1>Znajdź swoje <span>okno pogodowe.</span></h1>
+        <p>Wybierz dzień, w którym widoki są warte drogi na szczyt.</p>
+      </section>
+
+      <section class="planner-panel" aria-label="Planowanie wycieczki">
+        <form id="planner-form">
+          <label class="field field-activity">
+            <span class="field-label">AKTYWNOŚĆ</span>
+            <span class="input-wrap">
+              <span class="field-icon" aria-hidden="true">↗</span>
+              <select id="activity" name="activity">
+                <option value="hiking">Góry</option>
+                <option value="trekking">Trekking</option>
+                <option value="cycling">Rower</option>
+              </select>
+            </span>
+          </label>
+          <label class="field field-destination">
+            <span class="field-label">DOKĄD?</span>
+            <span class="input-wrap">
+              <span class="field-icon" aria-hidden="true">⌖</span>
+              <input id="destination" name="destination" value="Babia Góra" autocomplete="off" required>
+            </span>
+          </label>
+          <label class="field field-origin">
+            <span class="field-label">SKĄD JEDZIESZ?</span>
+            <span class="input-wrap">
+              <span class="field-icon" aria-hidden="true">⌁</span>
+              <input id="origin" name="origin" value="Kraków" autocomplete="off" required>
+            </span>
+          </label>
+          <label class="field field-date">
+            <span class="field-label">OD</span>
+            <span class="input-wrap"><input id="date-from" name="from" type="date" value="2026-12-28" required></span>
+          </label>
+          <label class="field field-date">
+            <span class="field-label">DO</span>
+            <span class="input-wrap"><input id="date-to" name="to" type="date" value="2026-12-31" required></span>
+          </label>
+          <button class="search-button" type="submit"><span>Szukaj okna</span><span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="planner-foot"><span aria-hidden="true">✳</span> Wybierz zakres do 16 dni. Prognoza pogody nie zastępuje komunikatów służb górskich.</div>
+      </section>
+
+      <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
+      <section id="results" class="results" aria-live="polite">
+        <div class="results-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> TWÓJ PLAN WYPADU</div>
+            <h2>Babia Góra <span class="heading-muted">· 1 725 m</span></h2>
+          </div>
+          <span class="period-pill" id="period-label">28—31 grudnia 2026</span>
+        </div>
+
+        <div class="summary-grid">
+          <article class="summary-card best-card">
+            <div class="card-topline"><span>NAJLEPSZE OKNO</span><span class="sun-icon" aria-hidden="true">☼</span></div>
+            <div class="best-date" id="best-date">Szukam prognozy…</div>
+            <p id="best-description">Sprawdzam zachmurzenie, opady i wiatr na szczycie.</p>
+            <div class="score-row"><span>Warunki na szczycie</span><span id="best-score">—</span></div>
+            <div class="score-track"><span id="score-fill"></span></div>
+          </article>
+          <article class="summary-card">
+            <div class="card-topline"><span>SZANSA NA WIDOKI</span><span class="card-symbol" aria-hidden="true">◉</span></div>
+            <div class="metric-value" id="view-chance">—<small>%</small></div>
+            <p id="view-description">Niskie zachmurzenie na szczycie</p>
+            <div class="mini-weather" id="summit-weather">— °C <span>·</span> wiatr — km/h</div>
+          </article>
+          <article class="summary-card">
+            <div class="card-topline"><span>DOJAZD DO SZLAKU</span><span class="card-symbol" aria-hidden="true">⌁</span></div>
+            <div class="metric-value drive-value" id="drive-time">—<small> h</small></div>
+            <p id="drive-description">Kraków → Przełęcz Krowiarki</p>
+            <a class="text-link" id="directions-link" href="https://www.openstreetmap.org/directions" target="_blank" rel="noreferrer">Otwórz trasę <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+
+        <div class="main-grid">
+          <section class="content-card map-card">
+            <div class="section-heading">
+              <div><div class="eyebrow">WARUNKI W TERENIE</div><h3>Mapa pogody</h3></div>
+              <label class="map-day-select"><span class="sr-only">Dzień na mapie</span><select id="map-day"></select></label>
+            </div>
+            <div class="map-wrap"><div id="weather-map" aria-label="Mapa warunków pogodowych na trasie"></div>
+              <div class="map-legend"><span><i class="legend-dot green"></i> dobre warunki</span><span><i class="legend-dot gold"></i> zmienne</span><span><i class="legend-dot red"></i> trudne</span></div>
+            </div>
+            <div id="map-caption" class="map-caption">Punkty pogodowe na trasie</div>
+          </section>
+
+          <section class="content-card forecast-card">
+            <div class="section-heading">
+              <div><div class="eyebrow">PROGNOZA GODZINOWA</div><h3>Jak zmieni się pogoda?</h3></div>
+              <span class="altitude-tag">DIABLAK · 1 725 m</span>
+            </div>
+            <div class="chart-legend"><span><i class="chart-dot cloud-dot"></i> zachmurzenie</span><span><i class="chart-dot temp-dot"></i> temperatura</span></div>
+            <div id="forecast-chart" class="forecast-chart" aria-label="Prognoza pogody na wybrany dzień"></div>
+            <div class="chart-note"><span class="chart-info">i</span><span>Prognoza wysokogórska jest orientacyjna. Wiatr i widoczność na grani mogą różnić się od warunków w dolinie.</span></div>
+          </section>
+        </div>
+
+        <div class="bottom-grid">
+          <section class="content-card days-card">
+            <div class="section-heading"><div><div class="eyebrow">PORÓWNAJ DATY</div><h3>Wybierz dzień</h3></div><span class="small-muted">im więcej punktów, tym lepsze warunki</span></div>
+            <div id="day-list" class="day-list"></div>
+          </section>
+          <section class="content-card route-card">
+            <div class="section-heading"><div><div class="eyebrow">ORIENTACYJNY PLAN</div><h3>Droga na szczyt</h3></div><span class="route-label">PRZEŁĘCZ KROWIARKI</span></div>
+            <div class="timeline" id="timeline">
+              <div class="timeline-item"><span class="timeline-time">09:00</span><span class="timeline-dot"></span><span class="timeline-copy"><b>Kraków → Krowiarki</b><small>Samochodem · czas dojazdu zależny od ruchu</small></span></div>
+              <div class="timeline-item"><span class="timeline-time">11:30</span><span class="timeline-dot"></span><span class="timeline-copy"><b>Start szlakiem z przełęczy</b><small>Warunki zimowe mogą wydłużyć przejście</small></span></div>
+              <div class="timeline-item"><span class="timeline-time">15:30</span><span class="timeline-dot summit-dot"></span><span class="timeline-copy"><b>Diablak · 1 725 m</b><small id="sunset-note">Sprawdź godzinę zachodu słońca i komunikaty GOPR.</small></span></div>
+              <div class="timeline-item"><span class="timeline-time">↘</span><span class="timeline-dot end-dot"></span><span class="timeline-copy"><b>Powrót do Krowiarek</b><small>Po zmroku tylko z odpowiednim sprzętem i doświadczeniem.</small></span></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="bottom-grid info-grid">
+          <section class="content-card camera-card">
+            <div class="section-heading"><div><div class="eyebrow">SPRAWDŹ PRZED WYJAZDEM</div><h3>Kamery w okolicy</h3></div><span class="camera-mark" aria-hidden="true">◉</span></div>
+            <p>Podgląd na żywo z okolic Babiej Góry — sprawdź widoczność, zanim ruszysz.</p>
+            <a class="source-link" href="https://www.google.com/search?q=kamery+online+Zawoja+Babia+G%C3%B3ra" target="_blank" rel="noreferrer">Znajdź kamery w Zawoi <span aria-hidden="true">↗</span></a>
+            <a class="source-link secondary-link" href="https://www.google.com/search?q=kamery+online+Prze%C5%82%C4%99cz+Krowiarki" target="_blank" rel="noreferrer">Sprawdź Krowiarki <span aria-hidden="true">↗</span></a>
+          </section>
+          <section class="content-card safety-card">
+            <div class="section-heading"><div><div class="eyebrow">BEZPIECZEŃSTWO</div><h3>Komunikaty i zagrożenia</h3></div><span class="safety-mark" aria-hidden="true">!</span></div>
+            <p class="safety-note">Okno Pogodowe nie pobiera ani nie ocenia aktualnego zagrożenia lawinowego. Przed wyjściem sprawdź oficjalne komunikaty i warunki na szlaku.</p>
+            <div class="safety-links"><a class="source-link" href="https://www.gopr.pl/" target="_blank" rel="noreferrer">GOPR · komunikaty <span aria-hidden="true">↗</span></a><a class="source-link secondary-link" href="https://www.bgpn.pl/" target="_blank" rel="noreferrer">Babiogórski Park Narodowy <span aria-hidden="true">↗</span></a></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="jak-czytac" class="disclaimer">
+        <span class="disclaimer-icon" aria-hidden="true">✳</span>
+        <div><b>Prognoza to wskazówka, nie gwarancja.</b><p>Warunki w górach szybko się zmieniają. Sprawdź prognozę ponownie przed wyjściem, komunikaty GOPR i parku narodowego. Zimą planuj trasę z zapasem światła dziennego, sprzętem i umiejętnościami adekwatnymi do warunków.</p></div>
+      </section>
+    </main>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">△</span><span>okno<span class="brand-light">pogodowe</span></span></a><span>Dane pogodowe: Open-Meteo · mapa: OpenStreetMap</span><span>Wersja demonstracyjna · 2026</span></footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
