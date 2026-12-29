@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta id="browser-theme-color" name="theme-color" content="#f5f4ed">
+    <meta name="description" content="Informacje o aplikacji Okno Pogodowe, jej autorze i kontakcie.">
+    <title>O autorze — Okno Pogodowe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles/about.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Okno Pogodowe — strona główna">
+        <span class="brand-mark" aria-hidden="true">△</span>
+        <span>okno<span class="brand-light">pogodowe</span></span>
+      </a>
+      <div class="topbar-right">
+        <a class="about-link" href="index.html">Wróć do planowania <span aria-hidden="true">↗</span></a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Włącz ciemny motyw">
+          <span id="theme-icon" class="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span id="theme-label" class="theme-toggle-label">Ciemny</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="about-main">
+      <section class="intro">
+        <div class="eyebrow"><span class="eyebrow-line"></span> O PROJEKCIE</div>
+        <h1>O <span>Oknie Pogodowym.</span></h1>
+        <p>Pomysł na aplikację zrodził się z prostego pytania: kiedy ruszyć w góry, żeby trafić na najlepsze warunki?</p>
+      </section>
+
+      <section class="content-card about-card" aria-labelledby="about-author">
+        <div class="eyebrow">AUTOR I KONTAKT</div>
+        <h2 id="about-author">Tomasz Kaleta</h2>
+        <p>Okno Pogodowe pomaga porównać prognozę na wybrane dni i zaplanować górski wyjazd. Prognoza jest orientacyjna — przed wyjściem zawsze sprawdź aktualne warunki i komunikaty służb.</p>
+        <dl class="about-details">
+          <div>
+            <dt>Autor</dt>
+            <dd>Tomasz Kaleta</dd>
+          </div>
+          <div>
+            <dt>Kontakt</dt>
+            <dd><a href="mailto:tomek.r2d2@gmail.com">tomek.r2d2@gmail.com</a></dd>
+          </div>
+        </dl>
+        <a class="about-back" href="index.html">Wróć do planowania wycieczki <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">△</span><span>okno<span class="brand-light">pogodowe</span></span></a>
+      <span>Dane: Open-Meteo · mapa i miejsca: OpenStreetMap</span>
+      <span>Wersja demonstracyjna · 2026</span>
+    </footer>
+
+    <script type="module">
+      import { initThemeToggle } from "./js/theme.js";
+      initThemeToggle();
+    </script>
+  </body>
+</html>

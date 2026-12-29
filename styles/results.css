@@ -1,0 +1,291 @@
+.results {
+  padding: 38px 0 0;
+}
+
+.results-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  margin-bottom: 18px;
+}
+
+.results-heading .eyebrow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+h2 {
+  margin: 8px 0 0;
+  font: 700 24px Manrope, sans-serif;
+  letter-spacing: -.8px;
+}
+
+.heading-muted {
+  color: #8b948e;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.period-pill {
+  padding: 7px 11px;
+  color: #627068;
+  border: 1px solid #e5e6df;
+  border-radius: 20px;
+  background: #ffffffab;
+  font-size: 10px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 14px;
+}
+
+.summary-card,
+.content-card {
+  border: 1px solid #e7e8e1;
+  border-radius: 9px;
+  background: var(--white);
+}
+
+.summary-card {
+  min-height: 158px;
+  padding: 17px 18px 15px;
+}
+
+.best-card {
+  border-color: #244e3d;
+  color: white;
+  background: var(--green-dark);
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #8e9c92;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.best-card .card-topline {
+  color: #bbcebe;
+}
+
+.sun-icon {
+  font-size: 19px;
+  color: var(--lime);
+  line-height: 1;
+}
+
+.card-symbol {
+  color: #91a694;
+  font-size: 17px;
+}
+
+.best-date {
+  margin-top: 13px;
+  font: 700 22px Manrope, sans-serif;
+  letter-spacing: -.6px;
+}
+
+.best-card > p,
+.summary-card > p {
+  margin: 3px 0 13px;
+  color: #9daf9f;
+  font-size: 10px;
+}
+
+.summary-card > p {
+  color: #828d85;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  color: #b6c4b8;
+  font-size: 9px;
+}
+
+.score-track {
+  height: 4px;
+  margin-top: 7px;
+  border-radius: 3px;
+  background: #ffffff27;
+  overflow: hidden;
+}
+
+.score-track span {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lime);
+  transition: width .4s;
+}
+
+.metric-value {
+  margin: 12px 0 2px;
+  font: 700 29px Manrope, sans-serif;
+  letter-spacing: -1px;
+}
+
+.metric-value small {
+  margin-left: 2px;
+  color: #849087;
+  font: 500 14px "DM Sans", sans-serif;
+  letter-spacing: 0;
+}
+
+.mini-weather {
+  color: #596961;
+  font-size: 10px;
+}
+
+.mini-weather span {
+  padding: 0 4px;
+  color: #b5bdb5;
+}
+
+.drive-value {
+  font-size: 26px;
+}
+
+.drive-value small {
+  font-size: 12px;
+}
+
+.text-link {
+  color: var(--green);
+  font-size: 10px;
+  text-decoration: none;
+}
+
+.text-link span,
+.source-link span {
+  margin-left: 4px;
+}
+
+.destination-card {
+  margin-top: 14px;
+}
+
+.destination-layout {
+  display: grid;
+  grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr);
+  gap: 20px;
+  margin-top: 17px;
+}
+
+.destination-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+}
+
+.destination-fact {
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid #e8ece4;
+  border-radius: 5px;
+  background: #fbfcf9;
+}
+
+.destination-fact > span {
+  display: block;
+  margin-bottom: 5px;
+  color: #839087;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .55px;
+}
+
+.destination-fact strong {
+  display: block;
+  color: #405147;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.destination-trail-fact {
+  grid-column: 1 / -1;
+}
+
+.destination-trail-fact small {
+  display: block;
+  margin-top: 4px;
+  color: #879188;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.destination-links {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 8px 15px;
+}
+
+.destination-note {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #89928b;
+  font-size: 9px;
+}
+
+.destination-map {
+  min-width: 0;
+}
+
+.destination-map .map-wrap {
+  margin-top: 9px;
+}
+
+.forecast-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.main-grid,
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.main-grid.forecast-layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.content-card {
+  padding: 19px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.section-heading h3 {
+  margin: 5px 0 0;
+  font: 700 15px Manrope, sans-serif;
+  letter-spacing: -.35px;
+}
+
+.altitude-tag,
+.route-label {
+  padding: 6px 8px;
+  color: #74857a;
+  border-radius: 4px;
+  background: #f0f3ed;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  white-space: nowrap;
+}

@@ -1,0 +1,79 @@
+.about-main {
+  min-height: calc(100vh - 136px);
+}
+
+.about-card {
+  max-width: 760px;
+  margin: 0 auto 54px;
+  padding: clamp(20px, 4vw, 36px);
+}
+
+.about-card h2 {
+  margin: 8px 0 12px;
+}
+
+.about-card > p {
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.about-details {
+  margin: 25px 0 22px;
+  border-top: 1px solid var(--line);
+}
+
+.about-details > div {
+  display: grid;
+  grid-template-columns: minmax(100px, .35fr) 1fr;
+  gap: 18px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.about-details dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.about-details dd {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.about-details a {
+  color: var(--green);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.about-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 14px;
+  color: white;
+  border-radius: 5px;
+  background: var(--green-dark);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.about-back:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .about-main {
+    min-height: calc(100vh - 124px);
+  }
+
+  .about-card {
+    margin-bottom: 32px;
+  }
+}

@@ -1,0 +1,246 @@
+.planner-panel {
+  border: 1px solid #e5e6de;
+  background: var(--white);
+  border-radius: 11px;
+  padding: 20px 20px 12px;
+  box-shadow: 0 8px 26px #344c3510;
+}
+
+.planner-panel form {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1.15fr 1fr 1fr 145px;
+  align-items: end;
+  gap: 10px;
+}
+
+.field {
+  min-width: 0;
+}
+
+.field-label {
+  display: block;
+  margin: 0 0 8px 3px;
+  color: #8b948e;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.input-wrap {
+  min-width: 0;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 10px;
+  border: 1px solid #e8eae4;
+  border-radius: 6px;
+  background: #fff;
+}
+
+.input-wrap:focus-within {
+  border-color: #83a490;
+  box-shadow: 0 0 0 2px #245c4912;
+}
+
+.field-icon {
+  color: #758d7c;
+  font-size: 17px;
+}
+
+.input-wrap input,
+.input-wrap select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: #283630;
+  background: transparent;
+  font-size: 12px;
+}
+
+.input-wrap input[type=date] {
+  font-size: 11px;
+}
+
+.input-wrap select {
+  appearance: none;
+}
+
+.destination-autocomplete {
+  position: relative;
+}
+
+.destination-suggestions {
+  position: absolute;
+  z-index: 1100;
+  top: calc(100% + 5px);
+  right: 0;
+  left: 0;
+  max-height: 320px;
+  overflow-y: auto;
+  border: 1px solid #dfe5dc;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 12px 28px #26392d24;
+}
+
+.destination-suggestions[hidden] {
+  display: none;
+}
+
+.destination-suggestion {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  color: #33463b;
+  border: 0;
+  border-bottom: 1px solid #edf0ea;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+}
+
+.destination-suggestion:last-child {
+  border-bottom: 0;
+}
+
+.destination-suggestion:hover,
+.destination-suggestion[aria-selected="true"] {
+  background: #f0f5ef;
+}
+
+.destination-suggestion-copy {
+  min-width: 0;
+  display: grid;
+  gap: 3px;
+}
+
+.destination-suggestion-range {
+  color: #829087;
+  font-size: 9px;
+}
+
+.destination-suggestion-peak {
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.destination-suggestion-elevation {
+  flex: 0 0 auto;
+  color: #65756a;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.destination-selection {
+  margin: 6px 2px 0;
+  color: #5e7564;
+  font-size: 9px;
+}
+
+.destination-selection[hidden] {
+  display: none;
+}
+
+.bike-options {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 11px;
+  border: 1px solid #e8ece4;
+  border-radius: 7px;
+  background: #f7f8f4;
+}
+
+.bike-options[hidden] {
+  display: none;
+}
+
+.bike-options .field-label {
+  margin-bottom: 6px;
+}
+
+.bike-options .input-wrap {
+  background: white;
+}
+
+.nearby-options {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) 2fr;
+  gap: 12px;
+  align-items: end;
+  padding: 11px;
+  border: 1px solid #e8ece4;
+  border-radius: 7px;
+  background: #f7f8f4;
+}
+
+.nearby-options[hidden] {
+  display: none;
+}
+
+.nearby-hint {
+  margin: 0 0 5px;
+  color: #78847b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.search-button {
+  height: 43px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 14px;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  background: var(--green);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .2s, transform .2s;
+}
+
+.search-button:hover {
+  background: var(--green-dark);
+  transform: translateY(-1px);
+}
+
+.search-button:disabled {
+  opacity: .7;
+  cursor: wait;
+  transform: none;
+}
+
+.planner-foot {
+  padding: 12px 0 0 2px;
+  color: #8a928b;
+  font-size: 10px;
+}
+
+.planner-foot span {
+  color: var(--green);
+  padding-right: 5px;
+}
+
+.status-message {
+  display: none;
+  margin-top: 15px;
+  padding: 11px 14px;
+  color: #754d20;
+  border: 1px solid #ead8b1;
+  border-radius: 6px;
+  background: #fff9eb;
+  font-size: 12px;
+}
+
+.status-message.visible {
+  display: block;
+}

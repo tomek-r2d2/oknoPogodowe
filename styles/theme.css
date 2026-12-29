@@ -1,0 +1,259 @@
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #e8eee9;
+  --muted: #a1aea5;
+  --line: #35423b;
+  --paper: #111916;
+  --white: #1b2420;
+  --green: #9bc9a4;
+  --green-dark: #193a2d;
+  --lime: #d7ed9b;
+  --soft-green: #27372d;
+  --gold: #e5bf72;
+  --red: #df8d7e;
+}
+
+:root[data-theme="dark"] body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .topbar,
+:root[data-theme="dark"] footer {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .theme-toggle {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .brand {
+  color: #e2eee5;
+}
+
+:root[data-theme="dark"] .brand-light,
+:root[data-theme="dark"] .topbar-right,
+:root[data-theme="dark"] .intro > p {
+  color: var(--muted);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 11px;
+  color: var(--green-dark);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--white);
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: background .2s, border-color .2s, color .2s;
+}
+
+.theme-toggle:hover {
+  border-color: var(--green);
+  background: var(--soft-green);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.theme-toggle-icon {
+  font-size: 15px;
+  line-height: 1;
+}
+
+:root[data-theme="dark"] .field-label,
+:root[data-theme="dark"] .destination-suggestion-range,
+:root[data-theme="dark"] .destination-suggestion-elevation,
+:root[data-theme="dark"] .nearby-hint,
+:root[data-theme="dark"] .planner-foot,
+:root[data-theme="dark"] .heading-muted,
+:root[data-theme="dark"] .small-muted,
+:root[data-theme="dark"] .destination-fact > span,
+:root[data-theme="dark"] .destination-trail-fact small,
+:root[data-theme="dark"] .destination-note,
+:root[data-theme="dark"] .map-caption,
+:root[data-theme="dark"] .chart-legend,
+:root[data-theme="dark"] .chart-location,
+:root[data-theme="dark"] .weather-hour-card p,
+:root[data-theme="dark"] .chart-caption,
+:root[data-theme="dark"] .chart-empty,
+:root[data-theme="dark"] .day-table-header,
+:root[data-theme="dark"] .day-window,
+:root[data-theme="dark"] .day-metric-detail,
+:root[data-theme="dark"] .timeline-copy small,
+:root[data-theme="dark"] .camera-card > p,
+:root[data-theme="dark"] .safety-card > p,
+:root[data-theme="dark"] .disclaimer p,
+:root[data-theme="dark"] footer {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .planner-panel,
+:root[data-theme="dark"] .summary-card,
+:root[data-theme="dark"] .content-card {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .input-wrap,
+:root[data-theme="dark"] .destination-suggestions,
+:root[data-theme="dark"] .destination-suggestion,
+:root[data-theme="dark"] .bike-options,
+:root[data-theme="dark"] .nearby-options,
+:root[data-theme="dark"] .destination-fact,
+:root[data-theme="dark"] .weather-hour-card,
+:root[data-theme="dark"] .chart-note,
+:root[data-theme="dark"] .map-day-select select {
+  border-color: var(--line);
+  background: #202b25;
+}
+
+:root[data-theme="dark"] .input-wrap input,
+:root[data-theme="dark"] .input-wrap select,
+:root[data-theme="dark"] .destination-suggestion,
+:root[data-theme="dark"] .destination-suggestion-peak,
+:root[data-theme="dark"] .destination-fact strong,
+:root[data-theme="dark"] .weather-hour-card h5,
+:root[data-theme="dark"] .timeline-copy b,
+:root[data-theme="dark"] .day-label,
+:root[data-theme="dark"] .day-score,
+:root[data-theme="dark"] .day-metric-value,
+:root[data-theme="dark"] .mini-weather,
+:root[data-theme="dark"] .map-day-select select,
+:root[data-theme="dark"] .conditions-heading h4,
+:root[data-theme="dark"] .disclaimer b {
+  color: var(--ink);
+}
+
+:root[data-theme="dark"] .destination-suggestion {
+  border-bottom-color: var(--line);
+}
+
+:root[data-theme="dark"] .destination-suggestion:hover,
+:root[data-theme="dark"] .destination-suggestion[aria-selected="true"],
+:root[data-theme="dark"] .day-row:hover,
+:root[data-theme="dark"] .day-row.selected {
+  border-color: #47614e;
+  background: #26372c;
+}
+
+:root[data-theme="dark"] .input-wrap:focus-within {
+  border-color: var(--green);
+  box-shadow: 0 0 0 2px #9bc9a426;
+}
+
+:root[data-theme="dark"] .search-button {
+  background: #347b57;
+}
+
+:root[data-theme="dark"] .search-button:hover {
+  background: #408b63;
+}
+
+:root[data-theme="dark"] .status-message {
+  color: #f0d7a2;
+  border-color: #63502f;
+  background: #332a1b;
+}
+
+:root[data-theme="dark"] .period-pill,
+:root[data-theme="dark"] .altitude-tag,
+:root[data-theme="dark"] .route-label,
+:root[data-theme="dark"] .map-legend {
+  color: #c1d0c5;
+  border-color: var(--line);
+  background: #202b25;
+}
+
+:root[data-theme="dark"] .map-legend {
+  background: #202b25ed;
+}
+
+:root[data-theme="dark"] .day-bar-track {
+  background: #303d35;
+}
+
+:root[data-theme="dark"] .day-metrics {
+  border-color: var(--line);
+}
+
+:root[data-theme="dark"] .day-metric-label {
+  color: var(--muted);
+}
+
+:root[data-theme="dark"] .day-weather-alert {
+  color: #e8c486;
+}
+
+:root[data-theme="dark"] .timeline-time {
+  color: #bdc9c0;
+}
+
+:root[data-theme="dark"] .timeline-dot {
+  border-color: #83aa8a;
+  background: #1b2420;
+}
+
+:root[data-theme="dark"] .timeline-dot::after {
+  background: #39483e;
+}
+
+:root[data-theme="dark"] .camera-mark {
+  color: #a4c6a9;
+  background: #293b2d;
+}
+
+:root[data-theme="dark"] .safety-mark {
+  color: #e4bf72;
+  background: #403522;
+}
+
+:root[data-theme="dark"] .disclaimer {
+  border-color: var(--line);
+  background: #1b2420;
+}
+
+:root[data-theme="dark"] .disclaimer b {
+  color: #c7d4ca;
+}
+
+:root[data-theme="dark"] .weather-gridline {
+  stroke: #35423b;
+}
+
+:root[data-theme="dark"] .weather-axis-label {
+  fill: #a1aea5;
+}
+
+:root[data-theme="dark"] .weather-cloud-area {
+  fill: #4a6650;
+}
+
+:root[data-theme="dark"] .weather-temp-point,
+:root[data-theme="dark"] .weather-fog-marker {
+  stroke: #1b2420;
+}
+
+@media (max-width: 650px) {
+  .topbar-right {
+    gap: 10px;
+  }
+}
+
+@media (max-width: 380px) {
+  .theme-toggle {
+    width: 34px;
+    padding: 0;
+  }
+
+  .theme-toggle-label {
+    display: none;
+  }
+}

@@ -1,0 +1,155 @@
+:root {
+  color-scheme: light;
+  --ink: #1b2926;
+  --muted: #78827b;
+  --line: #e8e9e2;
+  --paper: #f5f4ed;
+  --white: #fff;
+  --green: #245c49;
+  --green-dark: #183e32;
+  --lime: #d7ed9b;
+  --soft-green: #eef4e9;
+  --gold: #d5a94e;
+  --red: #bd6555;
+  font-family: "DM Sans", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+.topbar {
+  height: 74px;
+  padding: 0 max(5.5vw, calc((100vw - 1200px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8e8e0;
+}
+
+.brand {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  color: var(--green-dark);
+  font: 800 17px Manrope, sans-serif;
+  letter-spacing: -.8px;
+  text-decoration: none;
+}
+
+.brand-mark {
+  width: 31px;
+  height: 31px;
+  display: grid;
+  place-items: center;
+  color: var(--green);
+}
+
+.brand-mark svg {
+  width: 29px;
+}
+
+.brand-light {
+  font-weight: 500;
+  color: #78827b;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  color: #65726b;
+  font-size: 12px;
+}
+
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot {
+  height: 7px;
+  width: 7px;
+  border-radius: 100%;
+  background: #75a977;
+  box-shadow: 0 0 0 3px #75a97722;
+}
+
+.about-link {
+  text-decoration: none;
+}
+
+.about-link span {
+  padding-left: 4px;
+  color: var(--green);
+}
+
+main {
+  max-width: 1200px;
+  width: calc(100% - 64px);
+  margin: 0 auto;
+}
+
+.intro {
+  padding: 57px 0 28px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.65px;
+}
+
+.intro .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.eyebrow-line {
+  display: inline-block;
+  height: 1px;
+  width: 19px;
+  background: #87a488;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin: 15px 0 8px;
+  font: 700 clamp(31px, 4vw, 45px)/1.15 Manrope, sans-serif;
+  letter-spacing: -2px;
+}
+
+h1 span {
+  color: var(--green);
+}
+
+.intro > p {
+  margin-bottom: 0;
+  color: #748078;
+  font-size: 14px;
+}

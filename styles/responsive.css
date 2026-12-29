@@ -1,0 +1,359 @@
+@media (max-width: 930px) {
+  main {
+    width: calc(100% - 40px);
+  }
+
+  .planner-panel form {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .bike-options,
+  .nearby-options {
+    grid-column: 1 / -1;
+  }
+
+  .field-activity,
+  .field-destination,
+  .field-origin {
+    grid-column: span 2;
+  }
+
+  .field-date,
+  .search-button {
+    grid-column: span 2;
+  }
+
+  .main-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .forecast-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-card,
+  .forecast-card {
+    min-width: 0;
+  }
+
+  .map-legend {
+    gap: 7px;
+  }
+}
+
+@media (max-width: 1150px) {
+  .day-table-header,
+  .day-row {
+    grid-template-columns:
+      minmax(82px, 1.1fr)
+      minmax(65px, .8fr)
+      minmax(82px, 1.05fr)
+      minmax(72px, .9fr)
+      minmax(68px, .85fr)
+      55px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 1120px) {
+  .days-card,
+  .route-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .topbar {
+    height: 62px;
+    padding: 0 18px;
+  }
+
+  .topbar-right {
+    gap: 12px;
+  }
+
+  .topbar .about-link {
+    display: none;
+  }
+
+  .live-status {
+    font-size: 10px;
+  }
+
+  main {
+    width: calc(100% - 32px);
+  }
+
+  .intro {
+    padding: 38px 0 22px;
+  }
+
+  .intro > p {
+    max-width: 300px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  h1 {
+    max-width: 390px;
+    font-size: 34px;
+    letter-spacing: -1.6px;
+  }
+
+  .planner-panel {
+    padding: 15px 13px 10px;
+  }
+
+  .planner-panel form {
+    grid-template-columns: 1fr 1fr;
+    gap: 11px 9px;
+  }
+
+  .field-activity,
+  .field-destination,
+  .field-origin,
+  .field-date,
+  .search-button {
+    grid-column: span 1;
+  }
+
+  .field-origin,
+  .search-button {
+    grid-column: span 2;
+  }
+
+  .search-button {
+    margin-top: 1px;
+  }
+
+  .bike-options {
+    grid-column: span 2;
+    gap: 8px;
+  }
+
+  .nearby-options {
+    grid-column: span 2;
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding: 9px;
+  }
+
+  .input-wrap {
+    height: 41px;
+    padding: 0 8px;
+  }
+
+  .field-label {
+    margin-bottom: 6px;
+    font-size: 7px;
+  }
+
+  .input-wrap input,
+  .input-wrap select {
+    font-size: 11px;
+  }
+
+  .input-wrap input[type=date] {
+    font-size: 10px;
+  }
+
+  .planner-foot {
+    font-size: 9px;
+    line-height: 1.5;
+  }
+
+  .results {
+    padding-top: 31px;
+  }
+
+  .results-heading {
+    align-items: start;
+    gap: 6px;
+  }
+
+  .results-heading h2 {
+    font-size: 21px;
+  }
+
+  .heading-muted {
+    font-size: 12px;
+  }
+
+  .period-pill {
+    margin-top: 6px;
+    white-space: nowrap;
+    font-size: 9px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+
+  .best-card {
+    grid-column: span 2;
+    min-height: 150px;
+  }
+
+  .summary-card {
+    min-height: 142px;
+    padding: 14px;
+  }
+
+  .metric-value {
+    font-size: 27px;
+  }
+
+  .best-date {
+    font-size: 21px;
+  }
+
+  .main-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .day-table-header {
+    display: none;
+  }
+
+  .day-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .day-primary {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .day-score-cell {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .day-metrics {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-row: 2;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 6px;
+    border-top: 1px solid #e8e9e2;
+  }
+
+  .day-metric-label {
+    display: block;
+    color: #89928b;
+    font-size: 7px;
+    font-weight: 700;
+    letter-spacing: .35px;
+    text-transform: uppercase;
+  }
+
+  .day-metric-value {
+    font-size: 9px;
+  }
+
+  .day-metric-detail {
+    font-size: 7px;
+  }
+
+  .destination-layout {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .destination-card {
+    margin-top: 10px;
+  }
+
+  .content-card {
+    padding: 16px 14px;
+  }
+
+  #weather-map {
+    height: 260px;
+  }
+
+  .map-legend {
+    right: 5px;
+    bottom: 7px;
+    gap: 7px;
+    padding: 7px;
+    font-size: 7px;
+  }
+
+  .chart-meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .altitude-tag {
+    max-width: 55%;
+    white-space: normal;
+    text-align: right;
+  }
+
+  .chart-location {
+    text-align: left;
+  }
+
+  .forecast-chart {
+    min-height: 0;
+  }
+
+  .chart-note {
+    font-size: 9px;
+  }
+
+  .info-grid {
+    margin-bottom: 18px;
+  }
+
+  .disclaimer {
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 14px;
+  }
+
+  footer {
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 13px 17px;
+    font-size: 8px;
+  }
+
+  footer > span:nth-child(2) {
+    order: 3;
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  main {
+    width: calc(100% - 24px);
+  }
+
+  .period-pill {
+    font-size: 8px;
+    padding: 6px 7px;
+  }
+
+  .day-row {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .day-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .map-legend {
+    font-size: 6px;
+    gap: 5px;
+  }
+}

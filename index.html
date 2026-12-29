@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f5f4ed">
+    <meta id="browser-theme-color" name="theme-color" content="#f5f4ed">
     <meta name="description" content="Zaplanij wyjazd w góry w oparciu o prognozę pogody, zachmurzenie i wiatr.">
     <title>Okno Pogodowe — znajdź swój dzień w górach</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,6 +23,11 @@
       <div class="topbar-right">
         <span class="live-status"><span class="status-dot"></span> prognoza górska</span>
         <a class="about-link" href="#jak-czytac">Jak to działa <span aria-hidden="true">↗</span></a>
+        <a class="about-link" href="about.html">O autorze <span aria-hidden="true">↗</span></a>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Włącz ciemny motyw">
+          <span id="theme-icon" class="theme-toggle-icon" aria-hidden="true">☾</span>
+          <span id="theme-label" class="theme-toggle-label">Ciemny</span>
+        </button>
       </div>
     </header>
 
@@ -40,45 +45,86 @@
             <span class="input-wrap">
               <span class="field-icon" aria-hidden="true">↗</span>
               <select id="activity" name="activity">
-                <option value="hiking">Góry</option>
-                <option value="trekking">Trekking</option>
-                <option value="cycling">Rower</option>
+                <option value="trekking" selected>Trekking</option>
+                <option value="cycling">Rower (beta)</option>
               </select>
             </span>
           </label>
-          <label class="field field-destination">
-            <span class="field-label">DOKĄD?</span>
+          <label class="field field-duration">
+            <span class="field-label">CAŁY WYJAZD · H</span>
             <span class="input-wrap">
-              <span class="field-icon" aria-hidden="true">⌖</span>
-              <input id="destination" name="destination" value="Babia Góra" autocomplete="off" required>
+              <span class="field-icon" aria-hidden="true">◷</span>
+              <input id="duration-hours" name="duration" type="number" min="0.5" max="12" value="10" step="0.5" inputmode="decimal" required>
             </span>
           </label>
+          <div id="bike-options" class="bike-options" hidden>
+            <label class="field">
+              <span class="field-label">TYP ROWERU · BETA</span>
+              <span class="input-wrap">
+                <span class="field-icon" aria-hidden="true">⌁</span>
+                <select id="bike-type" name="bikeType">
+                  <option value="gravel">Gravel</option>
+                  <option value="road">Szosowy</option>
+                  <option value="mtb">MTB</option>
+                  <option value="ebike">E-bike</option>
+                </select>
+              </span>
+            </label>
+            <label class="field">
+              <span class="field-label">DYSTANS · KM</span>
+              <span class="input-wrap">
+                <span class="field-icon" aria-hidden="true">↔</span>
+                <input id="bike-distance" name="distance" type="number" min="1" max="200" value="35" step="1" inputmode="numeric">
+              </span>
+            </label>
+          </div>
+          <div class="field field-destination">
+            <label class="field-label" for="destination">CEL · OPCJONALNIE</label>
+            <div class="destination-autocomplete">
+              <span class="input-wrap">
+                <span class="field-icon" aria-hidden="true">⌖</span>
+                <input id="destination" name="destination" placeholder="Pasmo, szczyt lub dowolne miejsce" autocomplete="off" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="destination-suggestions">
+              </span>
+              <div id="destination-suggestions" class="destination-suggestions" role="listbox" aria-label="Pasma górskie i ich najwyższe szczyty" hidden></div>
+              <p id="destination-selection" class="destination-selection" hidden></p>
+            </div>
+          </div>
           <label class="field field-origin">
-            <span class="field-label">SKĄD JEDZIESZ?</span>
+            <span class="field-label">MIEJSCE STARTOWE</span>
             <span class="input-wrap">
               <span class="field-icon" aria-hidden="true">⌁</span>
               <input id="origin" name="origin" value="Kraków" autocomplete="off" required>
             </span>
           </label>
+          <div id="nearby-options" class="nearby-options" hidden>
+            <label class="field">
+              <span class="field-label">ZASIĘG WYSZUKIWANIA · KM · DOMYŚLNIE 25</span>
+              <span class="input-wrap">
+                <span class="field-icon" aria-hidden="true">◎</span>
+                <input id="search-radius" name="radius" type="number" min="1" max="100" value="25" step="1" inputmode="numeric">
+              </span>
+            </label>
+            <p class="nearby-hint">Bez konkretnego celu wyszukam nazwane szczyty, wzgórza, schroniska i punkty widokowe, a potem porównam pogodę oraz dojazd.</p>
+          </div>
           <label class="field field-date">
             <span class="field-label">OD</span>
             <span class="input-wrap"><input id="date-from" name="from" type="date" value="2026-12-28" required></span>
           </label>
           <label class="field field-date">
-            <span class="field-label">DO</span>
+            <span class="field-label">DO · MAKS. 16 DNI NAPRZÓD</span>
             <span class="input-wrap"><input id="date-to" name="to" type="date" value="2026-12-31" required></span>
           </label>
           <button class="search-button" type="submit"><span>Szukaj okna</span><span aria-hidden="true">↗</span></button>
         </form>
-        <div class="planner-foot"><span aria-hidden="true">✳</span> Wybierz zakres do 16 dni. Prognoza pogody nie zastępuje komunikatów służb górskich.</div>
+        <div class="planner-foot"><span aria-hidden="true">✳</span> Babia Góra to tylko przykład — wpisz dowolny szczyt lub miejscowość. Prognoza do 16 dni; sprawdź też komunikaty służb.</div>
       </section>
 
       <div id="status-message" class="status-message" role="status" aria-live="polite"></div>
-      <section id="results" class="results" aria-live="polite">
+      <section id="results" class="results" aria-live="polite" hidden>
         <div class="results-heading">
           <div>
             <div class="eyebrow"><span class="eyebrow-line"></span> TWÓJ PLAN WYPADU</div>
-            <h2>Babia Góra <span class="heading-muted">· 1 725 m</span></h2>
+            <h2>Wybrany cel</h2>
           </div>
           <span class="period-pill" id="period-label">28—31 grudnia 2026</span>
         </div>
@@ -101,40 +147,77 @@
             <div class="card-topline"><span>DOJAZD DO SZLAKU</span><span class="card-symbol" aria-hidden="true">⌁</span></div>
             <div class="metric-value drive-value" id="drive-time">—<small> h</small></div>
             <p id="drive-description">Kraków → Przełęcz Krowiarki</p>
-            <a class="text-link" id="directions-link" href="https://www.openstreetmap.org/directions" target="_blank" rel="noreferrer">Otwórz trasę <span aria-hidden="true">↗</span></a>
+            <a class="text-link" id="summary-directions-link" href="https://www.openstreetmap.org/directions" target="_blank" rel="noreferrer">Otwórz trasę <span aria-hidden="true">↗</span></a>
           </article>
         </div>
 
-        <div class="main-grid">
-          <section class="content-card map-card">
+        <section class="content-card destination-card" aria-labelledby="destination-name">
+          <div class="section-heading">
+            <div><div class="eyebrow">WYBRANE MIEJSCE</div><h3 id="destination-name">—</h3></div>
+            <span class="altitude-tag" id="destination-type">—</span>
+          </div>
+          <div class="destination-layout">
+            <div class="destination-facts">
+              <div class="destination-fact"><span>WYSOKOŚĆ</span><strong id="destination-elevation">—</strong></div>
+              <div class="destination-fact"><span>PASMO GÓRSKIE</span><strong id="destination-range">—</strong></div>
+              <div class="destination-fact"><span>ODLEGŁOŚĆ OD STARTU</span><strong id="destination-distance">—</strong></div>
+              <div class="destination-fact"><span>DOJAZD · 1 STRONA</span><strong><span id="destination-drive-time">—</span> · <span id="destination-drive-distance">—</span></strong></div>
+              <div class="destination-fact destination-trail-fact"><span>NAJBLIŻSZY ZMAPOWANY SZLAK</span><strong id="destination-trail">—</strong><small id="destination-trail-note"></small></div>
+              <div class="destination-links">
+                <a class="text-link" id="directions-link" href="https://www.openstreetmap.org/directions" target="_blank" rel="noreferrer">Otwórz trasę dojazdu ↗</a>
+                <a class="text-link" id="destination-osm-link" href="https://www.openstreetmap.org/" target="_blank" rel="noreferrer">Zobacz miejsce w OpenStreetMap ↗</a>
+              </div>
+              <p class="destination-note" id="destination-search-range"></p>
+            </div>
+            <div class="destination-map">
             <div class="section-heading">
-              <div><div class="eyebrow">WARUNKI W TERENIE</div><h3>Mapa pogody</h3></div>
+              <div><div class="eyebrow">DOJAZD I TEREN</div><h3>Mapa celu i tras</h3></div>
               <label class="map-day-select"><span class="sr-only">Dzień na mapie</span><select id="map-day"></select></label>
             </div>
             <div class="map-wrap"><div id="weather-map" aria-label="Mapa warunków pogodowych na trasie"></div>
-              <div class="map-legend"><span><i class="legend-dot green"></i> dobre warunki</span><span><i class="legend-dot gold"></i> zmienne</span><span><i class="legend-dot red"></i> trudne</span></div>
+              <div class="map-legend"><span><i class="legend-dot blue"></i> dojazd autem</span><span><i class="legend-dot green"></i> szlak OSM</span></div>
             </div>
-            <div id="map-caption" class="map-caption">Punkty pogodowe na trasie</div>
+            <div id="map-caption" class="map-caption">Mapa wybranego miejsca</div>
+            </div>
+          </div>
           </section>
 
+        <div class="main-grid forecast-layout">
           <section class="content-card forecast-card">
             <div class="section-heading">
-              <div><div class="eyebrow">PROGNOZA GODZINOWA</div><h3>Jak zmieni się pogoda?</h3></div>
+              <div><div class="eyebrow">PROGNOZA GODZINOWA</div><h3>Jak zmieni się pogoda? · <span id="forecast-place">Diablak</span></h3></div>
               <span class="altitude-tag">DIABLAK · 1 725 m</span>
             </div>
-            <div class="chart-legend"><span><i class="chart-dot cloud-dot"></i> zachmurzenie</span><span><i class="chart-dot temp-dot"></i> temperatura</span></div>
+            <div class="chart-meta">
+              <div class="chart-legend"><span><i class="chart-dot cloud-dot"></i> zachmurzenie · %</span><span><i class="chart-dot temp-dot"></i> temperatura · °C</span></div>
+              <div class="chart-source">
+                <span id="chart-location" class="chart-location">DIABLAK · 1 725 m</span>
+                <a id="meteo-link" class="meteo-link" href="https://open-meteo.com/" target="_blank" rel="noreferrer">Pełna prognoza · Open-Meteo ↗</a>
+              </div>
+            </div>
             <div id="forecast-chart" class="forecast-chart" aria-label="Prognoza pogody na wybrany dzień"></div>
-            <div class="chart-note"><span class="chart-info">i</span><span>Prognoza wysokogórska jest orientacyjna. Wiatr i widoczność na grani mogą różnić się od warunków w dolinie.</span></div>
+            <div id="chart-caption" class="chart-caption">Prognoza godzinowa · wybierz dzień, aby zobaczyć przebieg w ciągu doby.</div>
+            <div class="section-heading conditions-heading">
+              <h4>Opady, wiatr i zjawiska</h4>
+              <div class="chart-legend">
+                <span><i class="chart-dot precip-dot"></i> opad · mm</span>
+                <span><i class="chart-dot wind-dot"></i> wiatr · km/h</span>
+                <span><i class="chart-dot gust-dot"></i> porywy</span>
+              </div>
+            </div>
+            <div id="conditions-chart" class="conditions-chart" aria-label="Godzinowy wykres opadów, wiatru i porywów"></div>
+            <div id="hourly-conditions" class="hourly-conditions" aria-label="Szczegóły pogody co trzy godziny"></div>
+            <div class="chart-note"><span class="chart-info">i</span><span>Prognoza orientacyjna dla wybranego punktu, nie dla całej trasy. Warunki mogą się szybko zmienić.</span></div>
           </section>
         </div>
 
         <div class="bottom-grid">
           <section class="content-card days-card">
-            <div class="section-heading"><div><div class="eyebrow">PORÓWNAJ DATY</div><h3>Wybierz dzień</h3></div><span class="small-muted">im więcej punktów, tym lepsze warunki</span></div>
+            <div class="section-heading"><div><div class="eyebrow">PORÓWNAJ DATY</div><h3>Wybierz dzień</h3></div><span class="small-muted">warunki w sugerowanym oknie</span></div>
             <div id="day-list" class="day-list"></div>
           </section>
           <section class="content-card route-card">
-            <div class="section-heading"><div><div class="eyebrow">ORIENTACYJNY PLAN</div><h3>Droga na szczyt</h3></div><span class="route-label">PRZEŁĘCZ KROWIARKI</span></div>
+            <div class="section-heading"><div><div class="eyebrow">ORIENTACYJNY PLAN</div><h3>Plan aktywności</h3></div><span class="route-label">SZACUNEK</span></div>
             <div class="timeline" id="timeline">
               <div class="timeline-item"><span class="timeline-time">09:00</span><span class="timeline-dot"></span><span class="timeline-copy"><b>Kraków → Krowiarki</b><small>Samochodem · czas dojazdu zależny od ruchu</small></span></div>
               <div class="timeline-item"><span class="timeline-time">11:30</span><span class="timeline-dot"></span><span class="timeline-copy"><b>Start szlakiem z przełęczy</b><small>Warunki zimowe mogą wydłużyć przejście</small></span></div>
@@ -164,9 +247,9 @@
         <div><b>Prognoza to wskazówka, nie gwarancja.</b><p>Warunki w górach szybko się zmieniają. Sprawdź prognozę ponownie przed wyjściem, komunikaty GOPR i parku narodowego. Zimą planuj trasę z zapasem światła dziennego, sprzętem i umiejętnościami adekwatnymi do warunków.</p></div>
       </section>
     </main>
-    <footer><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">△</span><span>okno<span class="brand-light">pogodowe</span></span></a><span>Dane pogodowe: Open-Meteo · mapa: OpenStreetMap</span><span>Wersja demonstracyjna · 2026</span></footer>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark" aria-hidden="true">△</span><span>okno<span class="brand-light">pogodowe</span></span></a><span>Dane: Open-Meteo · mapa i miejsca: OpenStreetMap</span><span>Wersja demonstracyjna · 2026</span><a class="about-link" href="about.html">O autorze <span aria-hidden="true">↗</span></a></footer>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="app.js"></script>
+    <script type="module" src="app.js"></script>
   </body>
 </html>
