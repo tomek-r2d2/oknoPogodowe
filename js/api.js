@@ -1,26 +1,56 @@
 import { MAX_FORECAST_DAYS, WEATHER_FIELDS } from "./config.js";
 import { normalizeNearbyPlaces } from "./locations.js";
 
-const OVERPASS_URL = "https://overpass-api.de/api/interpreter";
+const OVERPASS_URLS = [
+  "https://overpass-api.de/api/interpreter",
+  "https://overpass.kumi.systems/api/interpreter",
+  "https://overpass.private.coffee/api/interpreter"
+];
 
 export async function geocode(place) {
-  const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
-  url.search = new URLSearchParams({
-    name: place,
-    count: "1",
-    language: "pl",
-    format: "json"
+  try {
+    const url = new URL("https://geocoding-api.open-meteo.com/v1/search");
+    url.search = new URLSearchParams({
+      name: place,
+      count: "1",
+      language: "pl",
+      format: "json"
+    });
+
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Geocoding response failed");
+
+    const data = await response.json();
+    if (data.results?.length) return data.results[0];
+  } catch (_) {
+    // Try the independent OpenStreetMap geocoder below.
+  }
+
+  const fallbackUrl = new URL("https://nominatim.openstreetmap.org/search");
+  fallbackUrl.search = new URLSearchParams({
+    q: place,
+    format: "json",
+    limit: "1",
+    addressdetails: "1",
+    "accept-language": "pl"
   });
 
-  const response = await fetch(url);
+  const response = await fetch(fallbackUrl);
   if (!response.ok) throw new Error("Nie udało się wyszukać lokalizacji.");
 
   const data = await response.json();
-  if (!data.results || !data.results.length) {
+  if (!data.length) {
     throw new Error(`Nie znaleziono lokalizacji „${place}”. Spróbuj podać nazwę pobliskiej miejscowości.`);
   }
 
-  return data.results[0];
+  return {
+    name: data[0].name || data[0].display_name,
+    latitude: Number(data[0].lat),
+    longitude: Number(data[0].lon),
+    elevation: undefined,
+    country: data[0].address?.country,
+    admin1: data[0].address?.state
+  };
 }
 
 export async function fetchForecast(point, from, to) {
@@ -64,15 +94,30 @@ export async function fetchNearbyPlaceDetails(place) {
 }
 
 async function fetchOverpass(query, errorMessage) {
-  const response = await fetch(OVERPASS_URL, {
-    method: "POST",
-    headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
-    body: new URLSearchParams({ data: query })
-  });
-  if (!response.ok) {
-    throw new Error(`${errorMessage} (HTTP ${response.status}). Spróbuj ponownie później.`);
+  let lastStatus = null;
+
+  for (const url of OVERPASS_URLS) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+
+    try {
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8" },
+        body: new URLSearchParams({ data: query }),
+        signal: controller.signal
+      });
+      if (response.ok) return response.json();
+      lastStatus = response.status;
+    } catch (_) {
+      lastStatus = null;
+    } finally {
+      clearTimeout(timeout);
+    }
   }
-  return response.json();
+
+  const suffix = lastStatus ? ` (ostatni serwer HTTP ${lastStatus})` : "";
+  throw new Error(`${errorMessage}${suffix}. Spróbuj ponownie za chwilę lub wpisz konkretny szczyt.`);
 }
 
 export async function fetchDrivingTime(origin, destination) {
